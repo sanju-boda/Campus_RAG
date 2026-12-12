@@ -5,7 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CampusRAG</title>
   <link rel="stylesheet" href="/frontend/styles.css?v=4">
-  <script src="/frontend/app.js?v=2" defer></script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["\\(", "\\)"]],
+        displayMath: [["\\[", "\\]"], ["$$", "$$"]],
+      },
+      options: {
+        skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+      },
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" defer></script>
+  <script src="/frontend/app.js?v=3" defer></script>
 </head>
 <body>
   <div class="container">
@@ -110,6 +122,9 @@
         <!-- Response Container -->
         <div id="responseContainer" class="response-container hidden">
           <h4>Answer</h4>
+          <div id="mathRenderError" class="status-msg error hidden" role="status">
+            Mathematical notation could not be formatted; formulas are shown as text.
+          </div>
           <div id="answerText" class="answer-box"></div>
 
           <!-- Referenced Diagrams -->

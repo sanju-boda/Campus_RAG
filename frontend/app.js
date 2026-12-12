@@ -252,7 +252,20 @@ $("queryForm").onsubmit = async (e) => {
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || "Query failed");
-    $("answerText").innerHTML = renderMarkdown(data.answer);
+    const answerText = $("answerText");
+    answerText.innerHTML = renderMarkdown(data.answer);
+    setErr("mathRenderError");
+    const hasMath = data.answer.includes("\\(") || data.answer.includes("\\[") || data.answer.includes("$$");
+    if (hasMath) {
+      if (typeof window.MathJax?.typesetPromise !== "function") {
+        setErr("mathRenderError", "Mathematical notation could not be formatted; formulas are shown as text.");
+      } else {
+        window.MathJax.typesetPromise([answerText]).catch((err) => {
+          console.error("Failed to render mathematical notation.", err);
+          setErr("mathRenderError", "Mathematical notation could not be formatted; formulas are shown as text.");
+        });
+      }
+    }
 
     $("imagesList").innerHTML = "";
     (data.referenced_images || []).forEach((url) => {
