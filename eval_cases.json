@@ -1,0 +1,9 @@
+[
+  {
+    "username": "sanjay",
+    "course_id": "ML",
+    "k": 6,
+    "query": "what is bagging",
+    "expected_output": "Bagging is an ensemble method that makes use of bootstrap samples to train an array of base learners and combines their predictions using voting.   Key points on bagging from the PDF:Purpose: Generally used to reduce a model's variance by creating an ensemble of base learners, each trained on a unique bootstrap sample (drawn with replacement, of the same size as the original train set) to force diversity among the learnersModel classification: Listed under Generative Models in the ensemble overviewOut-of-bag (OOB) estimation: With bootstrap samples of the same size as the original training set, each instance has a 0.632 probability of appearing in a given bootstrap sample (the 0.632 bootstrap estimate), leaving the remaining 36.8% out-of-bag instances to estimate an individual base learner's performance (the out-of-bag score)Difference from Random Forest: Bagging diversifies base learners along one axis—the training set instances—whereas Random Forest also diversifies across a second axis by selecting a subset of featuresMain disadvantage: Loss of model interpretability and transparency "
+  }
+]

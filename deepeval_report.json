@@ -1,0 +1,56 @@
+[
+  {
+    "course_id": "ML",
+    "query": "what is bagging",
+    "answer": "**What is Bagging?**\n\nBagging, short for Bootstrap Aggregating, is an ensemble learning technique used in machine learning to improve the accuracy and stability of models. Here are the key components and concepts associated with bagging:\n\n- **Purpose**: \n  - Bagging aims to reduce the variance of a model by creating an ensemble of base learners, which are individual models trained on different subsets of the training data.\n\n- **Bootstrap Samples**:\n  - Bagging utilizes bootstrap sampling, a resampling method where multiple subsets (bootstrap samples) of the original training set are created. Each bootstrap sample is the same size as the original dataset, allowing for some instances to be repeated while others may not be included.\n\n- **Probability of Inclusion**:\n  - Each instance in the original training set has a probability of approximately 0.632 of appearing in any given bootstrap sample. This leads to about 36.8% of the original data being left out of each sample, referred to as out-of-bag instances.\n\n- **Base Learners**:\n  - Each bootstrap sample is used to train a separate base learner. These learners can be decision trees, for example, and they are trained independently on their respective samples.\n\n- **Voting Mechanism**:\n  - Once all base learners are trained, their predictions are aggregated through a voting mechanism. This can be majority voting for classification tasks or averaging for regression tasks, leading to a more robust final prediction.\n\n- **Advantages**:\n  - Reduces overfitting by averaging the predictions of multiple models.\n  - Increases model accuracy and stability.\n\n- **Disadvantages**:\n  - Loss of interpretability and transparency, as the ensemble model becomes more complex.\n\n**Summary of Bagging Process**:\n\n| Step                     | Description                                                                 |\n|--------------------------|-----------------------------------------------------------------------------|\n| 1. Train Set             | The original dataset used for training.                                    |\n| 2. Bootstrap Samples     | Multiple random samples created from the train set.                       |\n| 3. Base Learners        | Individual models trained on each bootstrap sample.                       |\n| 4. Voting Mechanism      | Aggregation of predictions from base learners to produce final output.    |\n\nIn summary, bagging is a powerful technique that leverages the diversity of multiple models trained on different subsets of data to enhance overall predictive performance in machine learning.",
+    "citations": [
+      {
+        "source": "temp_uploads\\2e51d873-f106-445f-b400-3cbbbf0f5ddc_ensemble models.pdf",
+        "page_number": 14,
+        "element_type": "text"
+      },
+      {
+        "source": "temp_uploads\\2e51d873-f106-445f-b400-3cbbbf0f5ddc_ensemble models.pdf",
+        "page_number": 13,
+        "element_type": "text"
+      },
+      {
+        "source": "temp_uploads\\2e51d873-f106-445f-b400-3cbbbf0f5ddc_ensemble models.pdf",
+        "page_number": 15,
+        "element_type": "text"
+      },
+      {
+        "source": "temp_uploads\\2e51d873-f106-445f-b400-3cbbbf0f5ddc_ensemble models.pdf",
+        "page_number": 16,
+        "element_type": "text"
+      },
+      {
+        "source": "temp_uploads\\2e51d873-f106-445f-b400-3cbbbf0f5ddc_ensemble models.pdf",
+        "page_number": 14,
+        "element_type": "image_summary"
+      }
+    ],
+    "scores": {
+      "AnswerRelevancyMetric": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "The score is 1.00 because the response directly addressed the question about bagging without including any irrelevant statements."
+      },
+      "FaithfulnessMetric": {
+        "score": 0.9333333333333333,
+        "passed": true,
+        "reason": "The score is 0.93 because the actual output incorrectly implies that bootstrap samples are always the same size as the original dataset, contradicting the retrieval context which states that they are created by sampling with replacement and may differ in size."
+      },
+      "ContextualPrecisionMetric": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "The score is 1.00 because all nodes in the retrieval contexts provide relevant information about bagging, ensuring that no irrelevant nodes are present to lower the score. Each node effectively contributes to a comprehensive understanding of bagging, with the first node explaining its definition, followed by others detailing its purpose, mechanics, and evaluation methods."
+      },
+      "ContextualRecallMetric": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "The score is 1.00 because every aspect of the expected output is fully supported by the relevant node(s) in the retrieval context, demonstrating a perfect alignment between the definitions, purposes, and characteristics of bagging."
+      }
+    }
+  }
+]

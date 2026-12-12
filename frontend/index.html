@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusRAG</title>
+  <link rel="stylesheet" href="/frontend/styles.css?v=4">
+  <script src="/frontend/app.js?v=2" defer></script>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <h2>🎓 CampusRAG</h2>
+        <span class="status-badge" id="statusBadge">Checking...</span>
+      </div>
+      <div id="userBar" class="user-bar hidden">
+        <span class="user-pill">
+          <svg class="user-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 22v-1a8 8 0 0 1 16 0v1z"/>
+          </svg>
+          <span id="userName"></span>
+        </span>
+        <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+      </div>
+    </header>
+
+    <!-- Auth Section -->
+    <section id="authSection" class="card auth-card hidden">
+      <div class="auth-content">
+        <div class="auth-tabs">
+          <button type="button" id="tabLogin" class="auth-tab active">Login</button>
+          <button type="button" id="tabRegister" class="auth-tab">Register</button>
+        </div>
+        <h3 id="authTitle">Student Login</h3>
+        <p class="subtitle">Sign in to access your own courses, notes, and diagrams.</p>
+        <form id="authForm" class="auth-form" novalidate>
+          <div class="control-group">
+            <label for="authUsername">Username</label>
+            <input type="text" id="authUsername" placeholder="Enter username (min 3 chars)" autocomplete="username">
+          </div>
+          <div class="control-group">
+            <label for="authPassword">Password</label>
+            <input type="password" id="authPassword" placeholder="Enter password (min 6 chars)" autocomplete="current-password">
+          </div>
+          <div id="confirmPasswordGroup" class="control-group hidden">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Re-enter password" autocomplete="new-password">
+          </div>
+          <div id="authError" class="status-msg error hidden"></div>
+          <button type="submit" id="authSubmitBtn" class="btn btn-primary">Login</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Main Layout -->
+    <main id="appSection" class="grid hidden">
+      <!-- Left Column: Upload & Materials -->
+      <section class="card sidebar">
+        <h3>📚 Course Materials</h3>
+        
+        <!-- Upload Form -->
+        <form id="uploadForm" class="upload-section" novalidate>
+          <input type="text" id="uploadCourseId" placeholder="Course ID (e.g. CS101)">
+          <input type="file" id="fileInput" accept=".pdf,.docx,.pptx,.txt">
+          <button type="submit" id="uploadBtn" class="btn btn-primary">Upload & Index</button>
+        </form>
+        <div id="uploadStatus" class="status-msg"></div>
+
+        <!-- Materials List -->
+        <div class="materials-header">
+          <span id="docCount">0 documents</span>
+          <button id="clearDocsBtn" class="btn btn-danger-sm" title="Clear course materials">Clear</button>
+        </div>
+        <ul id="materialsList" class="materials-list">
+          <li class="empty">Select a course to view materials.</li>
+        </ul>
+      </section>
+
+      <!-- Right Column: Ask Tutor -->
+      <section class="card main-chat">
+        <h3>💬 Ask AI Tutor</h3>
+        <p class="subtitle">Answers are generated using only your course lecture notes and diagrams.</p>
+        
+        <form id="queryForm" class="query-form" novalidate>
+          <div class="query-controls">
+            <div class="control-group">
+              <label for="queryCourseSelect">Course</label>
+              <select id="queryCourseSelect">
+                <option value="">-- Select a course --</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="topKSlider">
+                Top-K Chunks: <span id="topKValue" class="slider-value">0 (select 1–20)</span>
+              </label>
+              <input type="range" id="topKSlider" min="0" max="20" value="0" step="1">
+            </div>
+          </div>
+
+          <textarea id="questionInput" rows="3" placeholder="Ask a question about your uploaded materials..."></textarea>
+          <div id="queryError" class="status-msg error hidden"></div>
+          <div class="query-actions">
+            <button type="submit" id="askBtn" class="btn btn-primary">Ask Question</button>
+          </div>
+        </form>
+
+        <!-- Response Container -->
+        <div id="responseContainer" class="response-container hidden">
+          <h4>Answer</h4>
+          <div id="answerText" class="answer-box"></div>
+
+          <!-- Referenced Diagrams -->
+          <div id="imagesSection" class="images-section hidden">
+            <h5>Referenced Diagrams & Figures:</h5>
+            <div id="imagesList" class="images-grid"></div>
+          </div>
+
+          <!-- Citations -->
+          <div id="citationsSection" class="citations-section hidden">
+            <h5>Sources & Pages:</h5>
+            <div id="citationsList" class="citations-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

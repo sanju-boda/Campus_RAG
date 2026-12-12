@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+chroma_db/
+extracted_assets/
+temp_uploads/
+users.db
+.auth_secret
+.deepeval/
+~$*
